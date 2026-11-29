@@ -31,8 +31,8 @@
 <link rel="stylesheet" href="{{ t.root }}assets/site.css?v={{ v }}">
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://aeromagija.com/#org","name":"UAB Budivnika","alternateName":"Aeromagija","brand":{"@type":"Brand","name":"Aeromagija"},"identifier":code,"url":"https://aeromagija.com/","logo":"https://aeromagija.com/favicon.svg","email":mail,"telephone":phone_href,"address":{"@type":"PostalAddress","addressLocality":"Vilnius region","addressCountry":"LT"},"founder":{"@type":"Person","name":"Alexander Murakhovsky"},"description":t.description,"knowsAbout":["light aircraft","hybrid aircraft","STOL","personal air mobility","unmanned aerial vehicles","flight control software","autopilot","GPS-denied navigation"],"sameAs":[fb]},
- {"@type":"Product","name":"Binom1","category":"Hybrid light aircraft","brand":{"@id":"https://aeromagija.com/#org"},"manufacturer":{"@id":"https://aeromagija.com/#org"},"description":t.faq[0][1],"image":"https://aeromagija.com/assets/img/exp-binom-1200.webp"},
- {"@type":"Product","name":"AD-27","category":"Unmanned aerial vehicle","brand":{"@id":"https://aeromagija.com/#org"},"manufacturer":{"@id":"https://aeromagija.com/#org"},"description":t.faq[6][1],"image":"https://aeromagija.com/assets/img/exp-ad27-1200.webp"},
+ {"@type":"Thing","name":"Binom1","disambiguatingDescription":"Hybrid light aircraft by Aeromagija","description":t.faq[0][1],"image":"https://aeromagija.com/assets/img/exp-binom-1200.webp"},
+ {"@type":"Thing","name":"AD-27","disambiguatingDescription":"Unmanned aerial vehicle by Aeromagija","description":t.faq[6][1],"image":"https://aeromagija.com/assets/img/exp-ad27-1200.webp"},
  {"@type":"SoftwareApplication","name":"NERINGA","applicationCategory":"Flight control software","creator":{"@id":"https://aeromagija.com/#org"},"description":t.faq[5][1]},
  {"@type":"FAQPage","mainEntity":[]}
 ]} | faq_ld(t.faq) | tojson }}</script>
