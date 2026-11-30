@@ -1,6 +1,6 @@
 # Aeromagija (UAB Budivnika)
 
-> Lithuanian developer of aviation systems and technology. We design aircraft, build them in our own ~1,000 m² workshop near Vilnius, flight-test them and write the software that flies them. Main focus: personal air mobility ("3D mobility") — living 100+ km from a city and flying to work in under an hour.
+> Lithuanian developer of aviation systems and technology. We design aircraft, build them in our own 777 m² workshop near Vilnius, flight-test them and write the software that flies them. Main focus: personal air mobility ("3D mobility") — living 100+ km from a city and flying to work in under an hour.
 
 ## Products
 - **Binom1** — single-seat hybrid light aircraft (STOL). Nose propeller driven by a petrol engine; two electric pusher motors on a short canard blow the main wing for take-off and landing (lift coefficient 3.5–4.2), then fold in cruise. Take-off/landing 40–60 m, stall 45 km/h, cruise 170 km/h, max 220 km/h, range ≈600 km / 5 h (calculated). Taildragger. Electric motors are an independent back-up power system. Status: tooling in production, prototype next.

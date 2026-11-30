@@ -118,7 +118,7 @@ EN = dict(
     log_h="Other projects from the archive",
 
     t_h="One full-cycle team, from wing to code",
-    t_p="Aerodynamics, flight testing, certification, the autopilot and production in one small team and our own ~1,000 m² workshop near Vilnius.",
+    t_p="Aerodynamics, flight testing, certification, the autopilot and production in one small team and our own 777 m² workshop near Vilnius.",
     t1n="Alexander Murakhovsky", t1r="Founder & CEO",
     t1p="Military pilot and aviation engineer: 25 years in aviation, 30 in business. Designs and flight-tests the aircraft himself.",
     t2n="Dmytro Zinchenko, PhD", t2r="Aerodynamics & certification",
@@ -268,7 +268,7 @@ LT = dict(
     log_h="Kiti archyvo projektai",
 
     t_h="Viso ciklo komanda – nuo sparno iki kodo",
-    t_p="Aerodinamika, skrydžių bandymai, sertifikavimas, autopilotas ir gamyba – vienoje nedidelėje komandoje ir mūsų ~1 000 m² dirbtuvėse prie Vilniaus.",
+    t_p="Aerodinamika, skrydžių bandymai, sertifikavimas, autopilotas ir gamyba – vienoje nedidelėje komandoje ir mūsų 777 m² dirbtuvėse prie Vilniaus.",
     t1n="Aleksandr Murachovskij", t1r="Įkūrėjas ir generalinis direktorius",
     t1p="Karo lakūnas ir aviacijos inžinierius: 25 metai aviacijoje, 30 – versle. Pats projektuoja ir bando orlaivius ore.",
     t2n="Dmytro Zinčenko, dr.", t2r="Aerodinamika ir sertifikavimas",
