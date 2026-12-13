@@ -119,27 +119,26 @@
   </div>
 </section>
 
-<section class="col" id="ad27-field">
-  <div class="stage">
-    <div class="head">{{ t.col_head }}</div>
-    <div class="t"><img src="{{ t.root }}assets/v2/p-hangar.webp" alt="{{ t.col_alt[0] }}" loading="lazy"></div>
-    <div class="t"><video src="{{ t.root }}assets/v2/c-catapult.mp4" poster="{{ t.root }}assets/v2/c-catapult.webp" muted loop playsinline preload="none" aria-label="{{ t.col_alt[1] }}"></video></div>
-    <div class="t"><video src="{{ t.root }}assets/v2/c-flyby.mp4" poster="{{ t.root }}assets/v2/c-flyby.webp" muted loop playsinline preload="none" aria-label="{{ t.col_alt[2] }}"></video></div>
-    <div class="t"><img src="{{ t.root }}assets/v2/p-front.webp" alt="{{ t.col_alt[3] }}" loading="lazy"></div>
-    <div class="t"><img src="{{ t.root }}assets/v2/p-field.webp" alt="{{ t.col_alt[4] }}" loading="lazy"></div>
-    <div class="ccap">
-      {% for k, h, p in t.col %}<div><span class="k">{{ k }}</span><h3>{{ h }}</h3><p>{{ p }}</p></div>
-      {% endfor %}
+<section class="cine" id="ad27-field" aria-labelledby="h-film"><div class="wrap">
+  <div class="cine__head"><span class="k">{{ t.film_k }}</span><h2 id="h-film">{{ t.film_h }}</h2></div>
+  <div class="screen" data-play="{{ t.film_play }}" data-pause="{{ t.film_pause }}">
+    {% for kind, src, k, h, p in t.film %}<div class="sc{{ ' on' if loop.first }}">
+      {% if kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ h }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline preload="none" aria-label="{{ h }}"></video>{% endif %}
+      <div class="cap2"><span class="k">{{ '%02d' % loop.index }} / {{ '%02d' % loop.length }} · {{ k }}</span><h3>{{ h }}</h3><p>{{ p }}</p></div>
     </div>
+    {% endfor %}
+    <div class="lb lb--t"></div><div class="lb lb--b"></div>
+    <button class="pp" type="button" aria-label="{{ t.film_pause }}"><i></i></button>
+    <ol class="segs">{% for f in t.film %}<li><button type="button" aria-label="{{ loop.index }} · {{ f[2] }}"><i></i></button></li>{% endfor %}</ol>
   </div>
-</section>
+</div></section>
 
 <section class="exp" id="experience"><div class="wrap">
   <h2>{{ t.e_h }}</h2>
   <p class="lede">{{ t.e_p }}</p>
   <ol class="tl">
     {% for img, w, y, n, p, alt in [('exp-xiat-800', 800, t.e1y, t.e1n, t.e1p, t.e1_alt), ('cityfly-proto-800', 800, t.e2y, t.e2n, t.e2p, t.e2_alt), ('exp-ad27-800', 800, t.e3y, t.e3n, t.e3p, t.e3_alt), ('exp-binom-800', 800, t.e4y, t.e4n, t.e4p, t.e4_alt)] %}
-    <li><img src="{{ t.root }}assets/img/{{ img }}.webp" alt="{{ alt }}" loading="lazy" decoding="async"><p class="y">{{ y }}</p><h3>{{ n }}</h3><p>{{ p }}</p></li>
+    <li class="rv"><img src="{{ t.root }}assets/img/{{ img }}.webp" alt="{{ alt }}" loading="lazy" decoding="async"><p class="y">{{ y }}</p><h3>{{ n }}</h3><p>{{ p }}</p></li>
     {% endfor %}
   </ol>
   <p class="now"><span class="y">{{ t.e5y }}</span><b>{{ t.e5n }}</b> — {{ t.e5p }}</p>
@@ -156,8 +155,9 @@
     <li><h3>{{ t.t1n }}</h3><p class="role">{{ t.t1r }}</p><p>{{ t.t1p }}</p></li>
     <li><h3>{{ t.t2n }}</h3><p class="role">{{ t.t2r }}</p><p>{{ t.t2p }}</p></li>
     <li><h3>{{ t.t3n }}</h3><p class="role">{{ t.t3r }}</p><p>{{ t.t3p }}</p></li>
+    <li><h3>{{ t.t4n }}</h3><p class="role">{{ t.t4r }}</p>{% if t.t4p %}<p>{{ t.t4p }}</p>{% endif %}</li>
   </ul>
-  <figure><img src="{{ t.root }}assets/img/workshop-nose-1600.webp" alt="{{ t.w_alt3 }}" loading="lazy" decoding="async"><figcaption>{{ t.w_cap }}</figcaption></figure>
+  <figure class="rv"><img src="{{ t.root }}assets/img/workshop-nose-1600.webp" alt="{{ t.w_alt3 }}" loading="lazy" decoding="async"><figcaption>{{ t.w_cap }}</figcaption></figure>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
@@ -179,17 +179,31 @@
     <h2>{{ t.raise_h }}</h2>
     <p>{{ t.i_pitch }} {{ t.i_visit }}</p>
     <div class="acts">
-      <a class="btn" href="mailto:{{ mail }}?subject={{ t.mail_subject | urlencode }}">{{ t.cta }}</a>
-      <a class="ln" href="mailto:{{ mail }}?subject={{ t.deck_subject | urlencode }}">{{ t.i_deck }}</a>
+      <a class="btn" data-mail="{{ t.mail_subject }}" href="mailto:{{ mail }}?subject={{ t.mail_subject | urlencode }}">{{ t.cta }}</a>
+      <a class="ln" data-mail="{{ t.deck_subject }}" href="mailto:{{ mail }}?subject={{ t.deck_subject | urlencode }}">{{ t.i_deck }}</a>
     </div>
   </div>
   <div class="row">
     <span>{{ t.f_copy }}</span>
-    <span><a href="mailto:{{ mail }}">{{ mail }}</a> · <a href="tel:{{ phone_href }}">{{ phone }}</a> · <a href="{{ fb }}" target="_blank" rel="noopener">Facebook</a></span>
+    <span><a data-mail="{{ t.mail_subject }}" href="mailto:{{ mail }}">{{ mail }}</a> · <a data-phone href="tel:{{ phone_href }}">{{ phone }}</a> · <a href="{{ fb }}" target="_blank" rel="noopener">Facebook</a></span>
   </div>
 </div></section>
 
 </main>
+
+<dialog id="cdlg" aria-labelledby="cdlg-h" data-mail="{{ mail }}" data-phone="{{ phone }}" data-copied="{{ t.m_copied }}">
+  <form method="dialog">
+    <h2 id="cdlg-h" data-m="{{ t.m_title }}" data-p="{{ t.p_title }}">{{ t.m_title }}</h2>
+    <p class="addr"></p>
+    <div class="opts">
+      <a class="btn m-only" target="_blank" rel="noopener" data-gmail href="https://mail.google.com/">{{ t.m_gmail }}</a>
+      <a class="opt m-only" data-app href="mailto:{{ mail }}">{{ t.m_app }}</a>
+      <a class="opt p-only" data-tel href="tel:{{ phone_href }}">{{ phone }}</a>
+      <button class="opt" type="button" data-copy data-m="{{ t.m_copy }}" data-p="{{ t.p_copy }}">{{ t.m_copy }}</button>
+    </div>
+    <button class="x" value="close" aria-label="{{ t.m_close }}">×</button>
+  </form>
+</dialog>
 
 <script type="application/json" id="caps">{{ {"binom-orbit": t.caps_binom | caps([0,1.6,3.8,6,8.2]), "ad27-orbit": t.caps_ad | caps([0,1.0,2.3,3.6])} | tojson }}</script>
 <script src="{{ t.root }}assets/v2/v2.js?v={{ v }}" defer></script>

@@ -66,15 +66,39 @@ requestAnimationFrame(f)})();}
  if(innerWidth>820)img.style.transform=`scale(${1+p*0.9})`;else img.style.transform='';
  L.forEach((l,i)=>l.classList.toggle('on',innerWidth<=820||p>0.12+i*0.24));requestAnimationFrame(f)})();}
 
-/* AD-27 collage */
-{const sec=document.getElementById('ad27-field'),T=[...sec.querySelectorAll('.t')],C=[...sec.querySelectorAll('.ccap>div')];let cur=-1;
-function lay(a){const W=innerWidth,H=innerHeight;if(W<=820)return;const big={l:W*.32,t:H*.16,w:W*.44,h:H*.72};
- const others=T.map((_,i)=>i).filter(i=>i!==a);const sw=W*.18,sx=W*.78,gap=H*.02,sh=(H*.72-gap*(others.length-1))/others.length;
- T.forEach((el,i)=>{let r;if(i===a)r=big;else{const k=others.indexOf(i);r={l:sx,t:H*.16+k*(sh+gap),w:sw,h:sh}}
-  Object.assign(el.style,{left:r.l+'px',top:r.t+'px',width:r.w+'px',height:r.h+'px'});el.classList.toggle('on',i===a);
-  const v=el.querySelector('video');if(v){if(i===a){v.preload='auto';v.play().catch(()=>{})}else v.pause()}});
- C.forEach((c,i)=>c.classList.toggle('on',i===a));}
-function tick(){const r=sec.getBoundingClientRect(),vh=innerHeight;const p=Math.min(.999,Math.max(0,-r.top/(r.height-vh)));const a=Math.floor(p*T.length);
- if(a!==cur){cur=a;lay(a)}requestAnimationFrame(tick)}
-addEventListener('resize',()=>lay(cur));lay(0);cur=0;tick();}
+/* film */
+{const scr=document.querySelector('.screen');if(scr){
+const S=[...scr.querySelectorAll('.sc')],B=[...scr.querySelectorAll('.segs button')],pp=scr.querySelector('.pp');
+let i=0,t0=0,el=0,playing=true,vis=false,dur=7;
+function vidOf(k){return S[k].querySelector('video')}
+function prep(k){const v=vidOf(k);if(v&&!v.src){v.src=v.dataset.src;v.preload='auto'}}
+function show(k){S.forEach((s,j)=>{s.classList.toggle('on',j===k);const v=vidOf(j);if(v&&j!==k)v.pause()});
+ B.forEach((b,j)=>b.firstChild.style.setProperty('--p',j<k?1:0));
+ const v=vidOf(k);dur=7;if(v){prep(k);v.currentTime=0;const go=()=>{dur=Math.min(9,Math.max(5,(v.duration||7)));if(vis&&playing)v.play().catch(()=>{})};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})}
+ const img=S[k].querySelector('img');if(img){img.style.animation='none';img.offsetWidth;img.style.animation=''}
+ prep((k+1)%S.length);i=k;el=0;t0=performance.now()}
+function setPlay(p){playing=p;pp.classList.toggle('paused',!p);pp.setAttribute('aria-label',p?scr.dataset.pause:scr.dataset.play);
+ const v=vidOf(i);if(v){p&&vis?v.play().catch(()=>{}):v.pause()}S[i].querySelectorAll('img').forEach(m=>m.style.animationPlayState=p?'running':'paused');t0=performance.now()-el*1000}
+pp.addEventListener('click',()=>setPlay(!playing));
+B.forEach((b,j)=>b.addEventListener('click',()=>{show(j);if(!playing)setPlay(true)}));
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;const v=vidOf(i);if(v){vis&&playing?v.play().catch(()=>{}):v.pause()}if(vis)t0=performance.now()-el*1000},{threshold:.35}).observe(scr);
+(function f(now){if(vis&&playing){el=(now-t0)/1000;B[i].firstChild.style.setProperty('--p',Math.min(1,el/dur));if(el>=dur)show((i+1)%S.length)}requestAnimationFrame(f)})(performance.now());
+show(0);}}
+
+/* reveal */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));}
+
+/* contact dialog: mailto/tel often do nothing on desktops without a mail app */
+{const d=document.getElementById('cdlg');if(d&&d.showModal){
+const mail=d.dataset.mail,phone=d.dataset.phone,h=d.querySelector('h2'),addr=d.querySelector('.addr'),cp=d.querySelector('[data-copy]');let mode='m';
+function open(m,subj){mode=m;d.classList.toggle('ph',m==='p');h.textContent=h.dataset[m];addr.textContent=m==='p'?phone:mail;cp.textContent=cp.dataset[m];
+ if(m==='m'){d.querySelector('[data-gmail]').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(mail)+'&su='+encodeURIComponent(subj||'');
+  d.querySelector('[data-app]').href='mailto:'+mail+(subj?'?subject='+encodeURIComponent(subj):'')}
+ d.showModal()}
+document.querySelectorAll('[data-mail]:not(dialog)').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open('m',a.dataset.mail)}));
+document.querySelectorAll('a[data-phone]').forEach(a=>a.addEventListener('click',e=>{if(matchMedia('(pointer:coarse)').matches)return;e.preventDefault();open('p')}));
+cp.addEventListener('click',()=>{const v=mode==='p'?phone:mail;const done=()=>{cp.textContent=d.dataset.copied;setTimeout(()=>{cp.textContent=cp.dataset[mode]},1600)};
+ if(navigator.clipboard)navigator.clipboard.writeText(v).then(done,()=>{});});
+d.addEventListener('click',e=>{if(e.target===d)d.close()});}}
 }

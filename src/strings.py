@@ -428,3 +428,43 @@ LT["faq"] = [
  ("Kam naudojamas AD-27?", "Ilgos trukmės miškų ir gaisrų, žemės ūkio, elektros linijų, geležinkelių stebėjimui, paieškai ir gelbėjimui. Kyla iš katapultos arba ant ratų; 2026 m. sėkmingai išbandytas ore."),
  ("Ar galiu juo skristi ir ar galiu investuoti?", "Binom1 įrankiai gaminami, kitas žingsnis – prototipas. Dėl partnerystės, bandomųjų projektų ar investuotojo pristatymo rašykite avmpilot@gmail.com."),
 ]
+
+# V2.1 (13.12.2026): film instead of collage, contact dialog, 4th team member
+EN.update(
+    t4n="Oleksandr Prishelets", t4r="R&D engineer", t4p="",
+    film_k="Our days and milestones", film_h="From the workshop to the sky.",
+    film_play="Play", film_pause="Pause",
+    film=[
+     ("img", "assets/v2/p-hangar.webp", "Workshop", "Every aircraft starts here.", "Our own 777 m² workshop near Vilnius: airframes, tooling, integration."),
+     ("img", "assets/img/workshop-nose-1600.webp", "Craft", "Made by hand.", "Composite airframes and moulds, built by the same small team."),
+     ("img", "assets/img/field-flag-1600.webp", "Test field", "Out to the field.", "Valkininkai airfield, Lithuania."),
+     ("img", "assets/img/field-catapult-1600.webp", "Set-up", "No runway needed.", "A mechanical catapult, an open field and pre-flight checks."),
+     ("vid", "assets/video/launch.mp4", "Launch", "Off the catapult.", "AD-27 leaves the rail and climbs away."),
+     ("vid", "assets/v2/c-flyby.mp4", "Flight", "Successfully flight-tested in 2026.", "Long flights over forests and fields."),
+     ("vid", "assets/video/onboard.mp4", "On board", "Automatic return home.", "Onboard camera, about 6 km from home."),
+     ("img", "assets/v2/p-field.webp", "Landing", "Back on the grass.", "Wheels or catapult: one airframe, several missions."),
+     ("vid", "assets/video/houston.mp4", "Code", "Evening: code.", "Houston ground station, written by our team. Simulator flight."),
+     ("img", "assets/img/catapult-dusk-1600.webp", "Dusk", "Next day, next test.", "From drawing to flight, in one team."),
+    ],
+    m_title="Write to us", m_gmail="Write in Gmail", m_app="Open your mail app", m_copy="Copy address",
+    p_title="Call us", p_copy="Copy number", m_copied="Copied", m_close="Close",
+)
+LT.update(
+    t4n="Oleksandr Prishelets", t4r="MTEP inžinierius", t4p="",
+    film_k="Mūsų kasdienybė ir pasiekimai", film_h="Nuo dirbtuvių iki dangaus.",
+    film_play="Leisti", film_pause="Pauzė",
+    film=[
+     ("img", "assets/v2/p-hangar.webp", "Dirbtuvės", "Kiekvienas orlaivis prasideda čia.", "Mūsų 777 m² dirbtuvės prie Vilniaus: sklandmenys, įranga, integracija."),
+     ("img", "assets/img/workshop-nose-1600.webp", "Amatas", "Pagaminta rankomis.", "Kompozitiniai sklandmenys ir formos – tos pačios nedidelės komandos darbas."),
+     ("img", "assets/img/field-flag-1600.webp", "Bandymų laukas", "Į lauką.", "Valkininkų aerodromas, Lietuva."),
+     ("img", "assets/img/field-catapult-1600.webp", "Pasiruošimas", "Kilimo tako nereikia.", "Mechaninė katapulta, atviras laukas ir patikra prieš skrydį."),
+     ("vid", "assets/video/launch.mp4", "Paleidimas", "Nuo katapultos.", "AD-27 nulekia nuo bėgio ir kyla."),
+     ("vid", "assets/v2/c-flyby.mp4", "Skrydis", "2026 m. sėkmingai išbandytas ore.", "Ilgi skrydžiai virš miškų ir laukų."),
+     ("vid", "assets/video/onboard.mp4", "Borte", "Automatinis grįžimas namo.", "Borto kamera, apie 6 km nuo namų."),
+     ("img", "assets/v2/p-field.webp", "Nusileidimas", "Vėl ant žolės.", "Ratai arba katapulta: vienas sklandmuo, kelios misijos."),
+     ("vid", "assets/video/houston.mp4", "Kodas", "Vakaras: kodas.", "Antžeminė stotis Houston, parašyta mūsų komandos. Simuliatoriaus skrydis."),
+     ("img", "assets/img/catapult-dusk-1600.webp", "Sutemos", "Kita diena – kitas bandymas.", "Nuo brėžinio iki skrydžio – vienoje komandoje."),
+    ],
+    m_title="Parašykite mums", m_gmail="Rašyti per Gmail", m_app="Atidaryti pašto programą", m_copy="Kopijuoti adresą",
+    p_title="Paskambinkite", p_copy="Kopijuoti numerį", m_copied="Nukopijuota", m_close="Uždaryti",
+)
