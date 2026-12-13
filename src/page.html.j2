@@ -3,7 +3,7 @@
   <div class="cine__head"><span class="k">{{ k }}</span>{% if h %}<h2 id="h-{{ id }}">{{ h }}</h2>{% endif %}</div>
   <div class="screen">
     {% for kind, src, kk, hh, p in scenes %}<div class="sc{{ ' on' if loop.first }}"{% if 'flag' in src %} style="--o:50% 0%;--op:50% 0%"{% endif %}>
-      {% if kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ hh }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline loop preload="none" aria-label="{{ hh }}"></video>{% endif %}
+      {% if kind == 'combo' %}{% set pair = src.split('|') %}<img src="{{ t.root }}{{ pair[0] }}" alt="{{ hh }}" loading="lazy" decoding="async"><video class="l2" data-src="{{ t.root }}{{ pair[1] }}" muted playsinline loop preload="none" aria-label="Houston"></video>{% elif kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ hh }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline loop preload="none" aria-label="{{ hh }}"></video>{% endif %}
       <div class="cap2"><span class="k">{{ '%02d' % loop.index }} / {{ '%02d' % loop.length }} · {{ kk }}</span><h3>{{ hh }}</h3><p>{{ p }}</p></div>
     </div>
     {% endfor %}

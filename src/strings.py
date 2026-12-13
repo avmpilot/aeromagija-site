@@ -485,3 +485,7 @@ EN["t4p"] = "30+ years as a design engineer and in R&D. Dozens of projects broug
 LT["t4p"] = "Daugiau nei 30 metų konstruktoriaus ir MTEP darbo. Dešimtys įgyvendintų projektų. Aukščiausio lygio formų kūrimo meistriškumas."
 EN["film_b"][3] = ("img", "assets/v2/p-ner2.webp", "NERINGA", "Our own brain on board.", "NERINGA flight controller, installed in the airframe.")
 LT["film_b"][3] = ("img", "assets/v2/p-ner2.webp", "NERINGA", "Savos smegenys borte.", "Skrydžio valdiklis NERINGA, įmontuotas sklandmenyje.")
+
+# V2.4 (13.12.2026): NERINGA photo + Houston screen in one scene of the workshop film
+EN["film_b"][3] = ("combo", "assets/v2/p-ner2.webp|assets/video/houston.mp4", "NERINGA · Houston", "Our own brain and ground station.", "NERINGA flight controller in the airframe, and Houston, our ground station software. Simulator flight.")
+LT["film_b"][3] = ("combo", "assets/v2/p-ner2.webp|assets/video/houston.mp4", "NERINGA · Houston", "Savos smegenys ir antžeminė stotis.", "Skrydžio valdiklis NERINGA sklandmenyje ir mūsų antžeminės stoties programa Houston. Simuliatoriaus skrydis.")

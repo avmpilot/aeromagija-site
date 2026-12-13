@@ -237,3 +237,5 @@ dialog#cdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 #cdlg.ph .m-only,#cdlg:not(.ph) .p-only{display:none}
 
 #workshop-film .cine__head{margin-bottom:14px}
+
+.sc video.l2{opacity:0;transition:opacity .35s linear;z-index:0}
