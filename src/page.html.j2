@@ -39,7 +39,7 @@
 <link rel="preload" href="{{ t.root }}assets/v2/binom-orbit-poster.webp" as="image">
 <link rel="stylesheet" href="{{ t.root }}assets/v2/v2.css?v={{ v }}">
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://aeromagija.com/#org","name":"Aeromagija","brand":{"@type":"Brand","name":"Aeromagija"},"url":"https://aeromagija.com/","logo":"https://aeromagija.com/favicon.svg","email":mail,"telephone":phone_href,"address":{"@type":"PostalAddress","addressLocality":"Vilnius","addressCountry":"LT"},"founder":{"@type":"Person","name":"Alexander Murakhovsky"},"description":t.description,"knowsAbout":["light aircraft","hybrid aircraft","STOL","personal air mobility","unmanned aerial vehicles","flight control software","autopilot","computer vision"],"sameAs":[fb]},
+ {"@type":"Organization","@id":"https://aeromagija.com/#org","name":"Aeromagija","brand":{"@type":"Brand","name":"Aeromagija"},"url":"https://aeromagija.com/","logo":"https://aeromagija.com/favicon.svg","email":mail,"address":{"@type":"PostalAddress","addressLocality":"Vilnius","addressCountry":"LT"},"founder":{"@type":"Person","name":"Alexander Murakhovsky"},"description":t.description,"knowsAbout":["light aircraft","hybrid aircraft","STOL","personal air mobility","unmanned aerial vehicles","flight control software","autopilot","computer vision"],"sameAs":[fb]},
  {"@type":"Thing","name":"Binom1","disambiguatingDescription":"Hybrid light aircraft by Aeromagija","description":t.faq[0][1],"image":"https://aeromagija.com/assets/v2/binom-orbit-poster.webp"},
  {"@type":"Thing","name":"AD-27","disambiguatingDescription":"Unmanned aerial vehicle by Aeromagija","description":t.faq[6][1],"image":"https://aeromagija.com/assets/v2/p-field.webp"},
  {"@type":"SoftwareApplication","name":"NERINGA","applicationCategory":"Flight control software","creator":{"@id":"https://aeromagija.com/#org"},"description":t.faq[5][1]},
@@ -187,20 +187,19 @@
   </div>
   <div class="row">
     <span>{{ t.f_copy }}</span>
-    <span><a data-mail="{{ t.mail_subject }}" href="mailto:{{ mail }}">{{ mail }}</a> · <a data-phone href="tel:{{ phone_href }}">{{ phone }}</a> · <a href="{{ fb }}" target="_blank" rel="noopener">Facebook</a></span>
+    <span><a data-mail="{{ t.mail_subject }}" href="mailto:{{ mail }}">{{ mail }}</a> · <a href="{{ fb }}" target="_blank" rel="noopener">Facebook</a></span>
   </div>
 </div></section>
 
 </main>
 
-<dialog id="cdlg" aria-labelledby="cdlg-h" data-mail="{{ mail }}" data-phone="{{ phone }}" data-copied="{{ t.m_copied }}">
+<dialog id="cdlg" aria-labelledby="cdlg-h" data-mail="{{ mail }}" data-copied="{{ t.m_copied }}">
   <form method="dialog">
     <h2 id="cdlg-h" data-m="{{ t.m_title }}" data-p="{{ t.p_title }}">{{ t.m_title }}</h2>
     <p class="addr"></p>
     <div class="opts">
       <a class="btn m-only" target="_blank" rel="noopener" data-gmail href="https://mail.google.com/">{{ t.m_gmail }}</a>
       <a class="opt m-only" data-app href="mailto:{{ mail }}">{{ t.m_app }}</a>
-      <a class="opt p-only" data-tel href="tel:{{ phone_href }}">{{ phone }}</a>
       <button class="opt" type="button" data-copy data-m="{{ t.m_copy }}" data-p="{{ t.p_copy }}">{{ t.m_copy }}</button>
     </div>
     <button class="x" value="close" aria-label="{{ t.m_close }}">×</button>

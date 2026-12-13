@@ -479,3 +479,9 @@ def _split(t, k_a, h_a, k_b):
     t["film_a_k"], t["film_a_h"], t["film_b_k"] = k_a, h_a, k_b
 _split(EN, "Our days in the field", "From the catapult to the sky.", "Our days in the workshop")
 _split(LT, "Mūsų dienos lauke", "Nuo katapultos iki dangaus.", "Mūsų dienos dirbtuvėse")
+
+# V2.3 (13.12.2026): Prishelets bio, NERINGA scene instead of Houston in the workshop film
+EN["t4p"] = "30+ years as a design engineer and in R&D. Dozens of projects brought to life. Exceptional mastery in creating forms."
+LT["t4p"] = "Daugiau nei 30 metų konstruktoriaus ir MTEP darbo. Dešimtys įgyvendintų projektų. Aukščiausio lygio formų kūrimo meistriškumas."
+EN["film_b"][3] = ("img", "assets/v2/p-ner2.webp", "NERINGA", "Our own brain on board.", "NERINGA flight controller, installed in the airframe.")
+LT["film_b"][3] = ("img", "assets/v2/p-ner2.webp", "NERINGA", "Savos smegenys borte.", "Skrydžio valdiklis NERINGA, įmontuotas sklandmenyje.")

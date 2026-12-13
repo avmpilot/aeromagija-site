@@ -87,7 +87,7 @@ header.top .lang a{opacity:.6}header.top .lang span{opacity:1}
 .ner2{position:relative;height:340vh;background:var(--dark);color:#fff}
 .ner2 .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
 .ner2 .ph{overflow:hidden;position:relative}
-.ner2 .ph img{width:100%;height:100%;object-fit:cover;transform-origin:42% 36%;will-change:transform}
+.ner2 .ph img{width:100%;height:100%;object-fit:cover;transform-origin:43% 54%;will-change:transform}
 .ner2 .tx{padding:clamp(80px,10vh,120px) clamp(20px,5vw,72px) 40px;display:flex;flex-direction:column;justify-content:center}
 .ner2 h2{font-size:clamp(30px,min(4.4vw,6.4vh),60px);margin:16px 0 8px;max-width:16ch}
 .ner2 .lv{border-top:1px solid var(--dline);padding:clamp(10px,1.8vh,18px) 0 0;margin-top:clamp(10px,2.4vh,22px);opacity:.12;transform:translateY(16px);transition:opacity .6s,transform .6s}
