@@ -54,7 +54,7 @@
   <nav aria-label="{{ t.nav_label }}">
     <a href="#binom-orbit" translate="no">Binom1</a><a href="#neringa" translate="no">NERINGA</a><a href="#ad27" translate="no">AD-27</a>
     <a class="opt" href="#team">{{ t.nav_team }}</a><a class="opt" href="#contact">{{ t.nav_contact }}</a>
-    <span class="lang" role="group" aria-label="{{ t.lang_label }}"><span aria-current="true">{{ t.self_label }}</span><a href="{{ t.other_href }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.other_label }}</a></span>
+    <span class="lang" translate="no" role="group" aria-label="{{ t.lang_label }}"><span aria-current="true">{{ t.self_label }}</span><a href="{{ t.other_href }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.other_label }}</a></span>
   </nav>
 </div></header>
 
@@ -84,7 +84,7 @@
 </section>
 
 <section class="figs"><div class="wrap grid">
-  {% for n, l in t.figs %}<div><div class="n">{{ n | safe }}</div><div class="l">{{ l | safe }}</div></div>
+  {% for n, l in t.figs %}<div><div class="n" translate="no">{{ n | safe }}</div><div class="l">{{ l | safe }}</div></div>
   {% endfor %}
 </div></section>
 

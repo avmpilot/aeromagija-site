@@ -15,7 +15,7 @@ const LOADING=document.body.dataset.loading||'Loading';
 const state=[...document.querySelectorAll('.scrolly')].map(sec=>{
   const v=sec.querySelector('video'),cap=sec.querySelector('.cap'),bar=sec.querySelector('.bar i'),load=sec.querySelector('.load');
   const list=CAPS[sec.id]||[];
-  cap.innerHTML=list.map(c=>`<div class="item"><div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+  cap.innerHTML=list.map(c=>`<div class="item"><div class="num" translate="no">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
   v.poster=sec.dataset.poster;
   return {sec,v,items:[...cap.children],list,bar,load,dur:0,cur:0,ready:false,started:false,title:sec.querySelector('.title')};
 });
