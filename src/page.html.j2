@@ -106,6 +106,8 @@
       {% for b, p in t.ner_lv %}<div class="lv"><b>{{ b }}</b><p>{{ p }}</p></div>
       {% endfor %}
     </div>
+    <div class="hou"><video data-src="{{ t.root }}assets/video/houston.mp4" poster="{{ t.root }}assets/video/houston-poster.webp" muted playsinline loop preload="none" aria-label="Houston ground station"></video>
+      <div class="hcap"><span class="k">{{ t.hou_k }}</span><b translate="no">Houston</b><p>{{ t.hou_p }}</p></div></div>
   </div>
 </section>
 

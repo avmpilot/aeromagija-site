@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/v2/binom-orbit-poster.webp" as="image">
-<link rel="stylesheet" href="assets/v2/v2.css?v=202612131216">
+<link rel="stylesheet" href="assets/v2/v2.css?v=202612131222">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://aeromagija.com/#org", "@type": "Organization", "address": {"@type": "PostalAddress", "addressCountry": "LT", "addressLocality": "Vilnius"}, "brand": {"@type": "Brand", "name": "Aeromagija"}, "description": "Aeromagija develops aviation systems in Lithuania: the Binom1 hybrid short take-off aircraft for everyday air mobility, the NERINGA flight controller and the AD-27 long-endurance UAV.", "email": "avmpilot@gmail.com", "founder": {"@type": "Person", "name": "Alexander Murakhovsky"}, "knowsAbout": ["light aircraft", "hybrid aircraft", "STOL", "personal air mobility", "unmanned aerial vehicles", "flight control software", "autopilot", "computer vision"], "logo": "https://aeromagija.com/favicon.svg", "name": "Aeromagija", "sameAs": ["https://www.facebook.com/profile.php?id=61565368421510"], "url": "https://aeromagija.com/"}, {"@type": "Thing", "description": "A single-seat hybrid light aircraft from Lithuania for everyday personal air travel. A petrol engine drives the nose propeller; two electric motors on a short front wing blow air over the main wing for take-off and landing, then fold their propellers away in cruise.", "disambiguatingDescription": "Hybrid light aircraft by Aeromagija", "image": "https://aeromagija.com/assets/v2/binom-orbit-poster.webp", "name": "Binom1"}, {"@type": "Thing", "description": "Long-endurance monitoring of forests and wildfire, agriculture, power lines, railways and search and rescue. It launches from a catapult or from wheels and was successfully flight-tested in 2026.", "disambiguatingDescription": "Unmanned aerial vehicle by Aeromagija", "image": "https://aeromagija.com/assets/v2/p-field.webp", "name": "AD-27"}, {"@type": "SoftwareApplication", "applicationCategory": "Flight control software", "creator": {"@id": "https://aeromagija.com/#org"}, "description": "Our own three-level flight controller: control algorithms plus an AI agent that advises the pilot, helps in the hardest phases or flies the whole flight. AD-27 is its test bed; Houston is its ground station.", "name": "NERINGA"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "A single-seat hybrid light aircraft from Lithuania for everyday personal air travel. A petrol engine drives the nose propeller; two electric motors on a short front wing blow air over the main wing for take-off and landing, then fold their propellers away in cruise."}, "name": "What is Binom1?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "About 40\u201360 m for take-off and landing: a mown grass strip of 100\u2013150 m, the size of a village lawn, is enough. Stall speed is 45 km/h."}, "name": "How much runway does Binom1 need?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Cruise 170 km/h, maximum 220 km/h, range about 600 km or 5 hours (calculated). From an airpark 110 km out, Vilnius is about 45 minutes away."}, "name": "How fast and how far does it fly?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "An urban eVTOL flies about 20 minutes, and aviation rules keep about 15 minutes in reserve. Binom1 flies up to 5 hours because the wing carries it; thrust only has to overcome drag."}, "name": "Why a wing and not an eVTOL?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "The electric motors are a second, independent power system: about 10 km of level flight instead of 2.4 km of gliding."}, "name": "What happens if the engine stops?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Our own three-level flight controller: control algorithms plus an AI agent that advises the pilot, helps in the hardest phases or flies the whole flight. AD-27 is its test bed; Houston is its ground station."}, "name": "What is NERINGA?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Long-endurance monitoring of forests and wildfire, agriculture, power lines, railways and search and rescue. It launches from a catapult or from wheels and was successfully flight-tested in 2026."}, "name": "What is AD-27 used for?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Binom1 tooling is in production and the prototype is the next step. For partnerships, pilot projects or the investor deck, write to avmpilot@gmail.com."}, "name": "Can I fly one, and can I invest?"}]}]}</script>
 </head>
 <body data-loading="Loading film">
@@ -89,6 +89,8 @@
 <div class="lv"><b>Algorithms</b><p>Flight modes with total-energy control: manual, fly-by-wire, automatic, return and landing.</p></div>
 <div class="lv"><b>AI Pilot</b><p>An autonomous agent on board for planning and analysis, kept outside the real-time control loop.</p></div>
     </div>
+    <div class="hou"><video data-src="assets/video/houston.mp4" poster="assets/video/houston-poster.webp" muted playsinline loop preload="none" aria-label="Houston ground station"></video>
+      <div class="hcap"><span class="k">Ground station</span><b translate="no">Houston</b><p>Our ground station software, working with NERINGA. Simulator flight.</p></div></div>
   </div>
 </section>
 
@@ -165,25 +167,28 @@
     <li><h3>Oleksandr Prishelets</h3><p class="role">R&amp;D engineer</p><p>30+ years as a design engineer and in R&amp;D. Dozens of projects brought to life. Exceptional mastery in creating forms.</p></li>
   </ul>
 </div></section>
-<section class="cine" id="workshop-film" style="--n:5"><div class="stick"><div class="wrap">
+<section class="cine" id="workshop-film" style="--n:6"><div class="stick"><div class="wrap">
   <div class="cine__head"><span class="k">Our days in the workshop</span></div>
   <div class="screen">
 <div class="sc on">
-<img src="assets/v2/p-hangar.webp" alt="Every aircraft starts here." loading="lazy" decoding="async">      <div class="cap2"><span class="k">01 / 05 · Workshop</span><h3>Every aircraft starts here.</h3><p>Our own 777 m² workshop near Vilnius: airframes, tooling, integration.</p></div>
+<img src="assets/v2/p-hangar.webp" alt="Every aircraft starts here." loading="lazy" decoding="async">      <div class="cap2"><span class="k">01 / 06 · Workshop</span><h3>Every aircraft starts here.</h3><p>Our own 777 m² workshop near Vilnius: airframes, tooling, integration.</p></div>
     </div>
 <div class="sc">
-<img src="assets/img/workshop-nose-1600.webp" alt="Made by hand." loading="lazy" decoding="async">      <div class="cap2"><span class="k">02 / 05 · Craft</span><h3>Made by hand.</h3><p>Composite airframes and moulds, built by the same small team.</p></div>
+<img src="assets/img/workshop-nose-1600.webp" alt="Made by hand." loading="lazy" decoding="async">      <div class="cap2"><span class="k">02 / 06 · Craft</span><h3>Made by hand.</h3><p>Composite airframes and moulds, built by the same small team.</p></div>
     </div>
 <div class="sc">
-<img src="assets/v2/p-field.webp" alt="Back on the grass." loading="lazy" decoding="async">      <div class="cap2"><span class="k">03 / 05 · Landing</span><h3>Back on the grass.</h3><p>Wheels or catapult: one airframe, several missions.</p></div>
+<img src="assets/v2/p-field.webp" alt="Back on the grass." loading="lazy" decoding="async">      <div class="cap2"><span class="k">03 / 06 · Landing</span><h3>Back on the grass.</h3><p>Wheels or catapult: one airframe, several missions.</p></div>
     </div>
 <div class="sc">
-<img src="assets/v2/p-ner2.webp" alt="Our own brain and ground station." loading="lazy" decoding="async"><video class="l2" data-src="assets/video/houston.mp4" muted playsinline loop preload="none" aria-label="Houston"></video>      <div class="cap2"><span class="k">04 / 05 · NERINGA · Houston</span><h3>Our own brain and ground station.</h3><p>NERINGA flight controller in the airframe, and Houston, our ground station software. Simulator flight.</p></div>
+<img src="assets/img/field-crew-1600.webp" alt="Checks before every flight." loading="lazy" decoding="async">      <div class="cap2"><span class="k">04 / 06 · Pre-flight</span><h3>Checks before every flight.</h3><p>The crew prepares the aircraft next to the catapult.</p></div>
     </div>
 <div class="sc">
-<img src="assets/img/catapult-dusk-1600.webp" alt="Next day, next test." loading="lazy" decoding="async">      <div class="cap2"><span class="k">05 / 05 · Dusk</span><h3>Next day, next test.</h3><p>From drawing to flight, in one team.</p></div>
+<img src="assets/img/field-wide-1600.webp" alt="Open sky, open field." loading="lazy" decoding="async">      <div class="cap2"><span class="k">05 / 06 · Test field</span><h3>Open sky, open field.</h3><p>The whole fleet out for a test day.</p></div>
     </div>
-    <ol class="segs"><li><button type="button" aria-label="1 · Workshop"><i></i></button></li><li><button type="button" aria-label="2 · Craft"><i></i></button></li><li><button type="button" aria-label="3 · Landing"><i></i></button></li><li><button type="button" aria-label="4 · NERINGA · Houston"><i></i></button></li><li><button type="button" aria-label="5 · Dusk"><i></i></button></li></ol>
+<div class="sc">
+<img src="assets/img/catapult-dusk-1600.webp" alt="Next day, next test." loading="lazy" decoding="async">      <div class="cap2"><span class="k">06 / 06 · Dusk</span><h3>Next day, next test.</h3><p>From drawing to flight, in one team.</p></div>
+    </div>
+    <ol class="segs"><li><button type="button" aria-label="1 · Workshop"><i></i></button></li><li><button type="button" aria-label="2 · Craft"><i></i></button></li><li><button type="button" aria-label="3 · Landing"><i></i></button></li><li><button type="button" aria-label="4 · Pre-flight"><i></i></button></li><li><button type="button" aria-label="5 · Test field"><i></i></button></li><li><button type="button" aria-label="6 · Dusk"><i></i></button></li></ol>
     <div class="cue2" aria-hidden="true">Scroll ↓</div>
   </div>
 </div></div></section>
@@ -240,6 +245,6 @@
 </dialog>
 
 <script type="application/json" id="caps">{"ad27-orbit": [["", "", "", 0], ["25\u201340\u003csmall\u003ekg\u003c/small\u003e", "Take-off weight", "Catapult or wheels; three engine options, four to five modifications.", 1.0], ["12+\u003csmall\u003eh\u003c/small\u003e", "Endurance", "Long monitoring flights over forests, fields and infrastructure.", 2.3], ["2026", "Successfully flight-tested", "The test bed for our own flight controller, NERINGA.", 3.6]], "binom-orbit": [["", "", "", 0], ["40\u201360\u003csmall\u003em\u003c/small\u003e", "Take-off and landing", "A mown grass strip is enough: lift-off at 52 km/h.", 1.6], ["\u003csmall class=\"cl\"\u003eC\u003csub\u003eL\u003c/sub\u003e\u0026thinsp;=\u0026thinsp;\u003c/small\u003e3.5\u20134.2", "Blown wing", "Two electric motors on the canard blow the main wing; without them the lift coefficient is about 1.2.", 3.8], ["170\u003csmall\u003ekm/h\u003c/small\u003e", "Cruise", "About 5 hours and 600 km on the main engine (calculated).", 6], ["250\u003csmall\u003ekg\u003c/small\u003e", "Take-off weight", "Single seat, cabin 1.1 m wide, quick-detachable wing.", 8.2]]}</script>
-<script src="assets/v2/v2.js?v=202612131216" defer></script>
+<script src="assets/v2/v2.js?v=202612131222" defer></script>
 </body>
 </html>

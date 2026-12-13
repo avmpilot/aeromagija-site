@@ -489,3 +489,15 @@ LT["film_b"][3] = ("img", "assets/v2/p-ner2.webp", "NERINGA", "Savos smegenys bo
 # V2.4 (13.12.2026): NERINGA photo + Houston screen in one scene of the workshop film
 EN["film_b"][3] = ("combo", "assets/v2/p-ner2.webp|assets/video/houston.mp4", "NERINGA · Houston", "Our own brain and ground station.", "NERINGA flight controller in the airframe, and Houston, our ground station software. Simulator flight.")
 LT["film_b"][3] = ("combo", "assets/v2/p-ner2.webp|assets/video/houston.mp4", "NERINGA · Houston", "Savos smegenys ir antžeminė stotis.", "Skrydžio valdiklis NERINGA sklandmenyje ir mūsų antžeminės stoties programa Houston. Simuliatoriaus skrydis.")
+
+# V2.5 (13.12): Houston joins the NERINGA section; workshop film gets two field frames instead
+EN.update(hou_k="Ground station", hou_p="Our ground station software, working with NERINGA. Simulator flight.")
+LT.update(hou_k="Antžeminė stotis", hou_p="Mūsų antžeminės stoties programa, dirbanti su NERINGA. Simuliatoriaus skrydis.")
+EN["film_b"][3:4] = [
+    ("img", "assets/img/field-crew-1600.webp", "Pre-flight", "Checks before every flight.", "The crew prepares the aircraft next to the catapult."),
+    ("img", "assets/img/field-wide-1600.webp", "Test field", "Open sky, open field.", "The whole fleet out for a test day."),
+]
+LT["film_b"][3:4] = [
+    ("img", "assets/img/field-crew-1600.webp", "Prieš skrydį", "Patikrinimai prieš kiekvieną skrydį.", "Komanda ruošia orlaivį prie katapultos."),
+    ("img", "assets/img/field-wide-1600.webp", "Bandymų laukas", "Atviras dangus, atviras laukas.", "Visas parkas išvežtas bandymų dienai."),
+]
