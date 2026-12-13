@@ -1,11 +1,11 @@
-# Aeromagija (UAB Budivnika)
+# Aeromagija
 
 > Lithuanian developer of aviation systems and technology. We design aircraft, build them in our own 777 m² workshop near Vilnius, flight-test them and write the software that flies them. Main focus: personal air mobility ("3D mobility") — living 100+ km from a city and flying to work in under an hour.
 
 ## Products
-- **Binom1** — single-seat hybrid light aircraft (STOL). Nose propeller driven by a petrol engine; two electric pusher motors on a short canard blow the main wing for take-off and landing (lift coefficient 3.5–4.2), then fold in cruise. Take-off/landing 40–60 m, stall 45 km/h, cruise 170 km/h, max 220 km/h, range ≈600 km / 5 h (calculated). Taildragger. Electric motors are an independent back-up power system. Status: tooling in production, prototype next.
-- **NERINGA** — own three-level flight controller: control algorithms + AI agent that advises the pilot, helps in hard phases (approach, flare, touchdown) or flies the whole flight. Runs on STM32. Ground station: Houston. Low-level layer complete Nov 2026; first flight on board Dec 2026 – Jan 2027. Planned: cameras, terrain-following radar, and magnetic-anomaly navigation as a coarse fix that narrows the image-matching search when GPS is lost, jammed or spoofed.
-- **AD-27 "ALPINK"** — long-endurance fixed-wing UAV, catapult or wheel launch, take-off mass 32 kg, payload 3–12.5 kg, cruise 88 km/h, calculated endurance up to 12 h 45 min, range 1,120 km. Uses: forests and wildfire, agriculture, power lines, railways, search and rescue. 21 test flights in 2026. Test bed for NERINGA.
+- **Binom1** — single-seat hybrid light aircraft (STOL). Nose propeller driven by a petrol engine; two electric motors on a short canard blow the main wing for take-off and landing (lift coefficient 3.5–4.2, against ~1.2 without), then fold their propellers in cruise. Take-off/landing 40–60 m, stall 45 km/h, cruise 170 km/h, range ≈600 km / 5 h (calculated). Take-off weight 250 kg. Quick-detachable wing. Electric motors are an independent back-up power system. Status: tooling in production.
+- **NERINGA** — own three-level flight controller: low level (sensors, state estimation, stabilisation), flight algorithms (manual, fly-by-wire, automatic, return and landing, total-energy control) and an AI pilot for planning and analysis, kept outside the real-time control loop. Computer vision: an onboard neural network recognises aircraft in the camera image (optical traffic detection). Ground station: Houston. AD-27 is its test bed.
+- **AD-27 "ALPINK"** — long-endurance fixed-wing UAV, catapult or wheel launch, take-off weight 25–40 kg depending on modification, 12+ h endurance in some configurations. Uses: forests and wildfire, agriculture, power lines, railways, search and rescue. Successfully flight-tested in 2026.
 
 ## Airpark concept
 Airpark villages with a 100–150 m grass strip, 100+ km from city centres: 9–16× more area within 45 minutes of the centre; example — 110 km from Vilnius in about 45 minutes by Binom1.
@@ -21,4 +21,4 @@ XiAT-650 agricultural aircraft (2012) → City Fly personal aircraft prototype (
 ## Contact
 - Site: https://aeromagija.com/ (EN), https://aeromagija.com/lt/ (LT)
 - Email: avmpilot@gmail.com
-- Investors: pitch deck, business plan and financial model on request.
+- Investors: we are raising a pre-seed round; pitch deck, business plan and financial model on request.

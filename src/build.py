@@ -12,6 +12,7 @@ def faq_ld(g, faq):
     g["@graph"][-1]["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
     return g
 env.filters["faq_ld"] = faq_ld
+env.filters["caps"] = lambda lst, times: [list(c) + [tt] for c, tt in zip(lst, times)]
 tpl = env.get_template("page.html.j2")
 v = time.strftime("%Y%m%d%H%M")
 common = dict(mail=S.MAIL, phone=S.PHONE, phone_href=S.PHONE_HREF, fb=S.FB, code=S.CODE, v=v)
