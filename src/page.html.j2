@@ -1,3 +1,17 @@
+{%- macro film(id, scenes, k, h) -%}
+<section class="cine" id="{{ id }}"{% if h %} aria-labelledby="h-{{ id }}"{% endif %} style="--n:{{ scenes|length }}"><div class="stick"><div class="wrap">
+  <div class="cine__head"><span class="k">{{ k }}</span>{% if h %}<h2 id="h-{{ id }}">{{ h }}</h2>{% endif %}</div>
+  <div class="screen">
+    {% for kind, src, kk, hh, p in scenes %}<div class="sc{{ ' on' if loop.first }}"{% if 'flag' in src %} style="--o:50% 0%;--op:50% 0%"{% endif %}>
+      {% if kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ hh }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline loop preload="none" aria-label="{{ hh }}"></video>{% endif %}
+      <div class="cap2"><span class="k">{{ '%02d' % loop.index }} / {{ '%02d' % loop.length }} · {{ kk }}</span><h3>{{ hh }}</h3><p>{{ p }}</p></div>
+    </div>
+    {% endfor %}
+    <ol class="segs">{% for f in scenes %}<li><button type="button" aria-label="{{ loop.index }} · {{ f[2] }}"><i></i></button></li>{% endfor %}</ol>
+    <div class="cue2" aria-hidden="true">{{ t.scroll }} ↓</div>
+  </div>
+</div></div></section>
+{%- endmacro -%}
 <!doctype html>
 <html lang="{{ t.lang }}">
 <head>
@@ -119,18 +133,7 @@
   </div>
 </section>
 
-<section class="cine" id="ad27-field" aria-labelledby="h-film" style="--n:{{ t.film|length }}"><div class="stick"><div class="wrap">
-  <div class="cine__head"><span class="k">{{ t.film_k }}</span><h2 id="h-film">{{ t.film_h }}</h2></div>
-  <div class="screen">
-    {% for kind, src, k, h, p in t.film %}<div class="sc{{ ' on' if loop.first }}"{% if 'flag' in src %} style="--o:50% 0%;--op:50% 0%"{% endif %}>
-      {% if kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ h }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline loop preload="none" aria-label="{{ h }}"></video>{% endif %}
-      <div class="cap2"><span class="k">{{ '%02d' % loop.index }} / {{ '%02d' % loop.length }} · {{ k }}</span><h3>{{ h }}</h3><p>{{ p }}</p></div>
-    </div>
-    {% endfor %}
-    <ol class="segs">{% for f in t.film %}<li><button type="button" aria-label="{{ loop.index }} · {{ f[2] }}"><i></i></button></li>{% endfor %}</ol>
-    <div class="cue2" aria-hidden="true">{{ t.scroll }} ↓</div>
-  </div>
-</div></div></section>
+{{ film("ad27-field", t.film_a, t.film_a_k, t.film_a_h) }}
 
 <section class="exp" id="experience"><div class="wrap">
   <h2>{{ t.e_h }}</h2>
@@ -156,8 +159,8 @@
     <li><h3>{{ t.t3n }}</h3><p class="role">{{ t.t3r }}</p><p>{{ t.t3p }}</p></li>
     <li><h3>{{ t.t4n }}</h3><p class="role">{{ t.t4r }}</p>{% if t.t4p %}<p>{{ t.t4p }}</p>{% endif %}</li>
   </ul>
-  <figure class="rv"><img src="{{ t.root }}assets/img/workshop-nose-1600.webp" alt="{{ t.w_alt3 }}" loading="lazy" decoding="async"><figcaption>{{ t.w_cap }}</figcaption></figure>
 </div></section>
+{{ film("workshop-film", t.film_b, t.film_b_k, "") }}
 
 <section class="faq" id="faq"><div class="wrap">
   <h2>{{ t.faq_h }}</h2>

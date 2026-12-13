@@ -67,7 +67,7 @@ requestAnimationFrame(f)})();}
  L.forEach((l,i)=>l.classList.toggle('on',innerWidth<=820||p>0.12+i*0.24));requestAnimationFrame(f)})();}
 
 /* film: scroll-driven — the page holds the film until every scene has passed */
-{const sec=document.querySelector('.cine'),scr=sec&&sec.querySelector('.screen');if(scr){
+document.querySelectorAll('.cine').forEach(sec=>{const scr=sec.querySelector('.screen');if(scr){
 const S=[...scr.querySelectorAll('.sc')],B=[...scr.querySelectorAll('.segs button')],cue=scr.querySelector('.cue2');let cur=-1,vis=false;
 const vidOf=k=>S[k]&&S[k].querySelector('video');
 function prep(k){const v=vidOf(k);if(v&&!v.src){v.src=v.dataset.src;v.preload='auto'}}
@@ -81,7 +81,7 @@ new IntersectionObserver(e=>{vis=e[0].isIntersecting;const v=vidOf(cur);if(v){vi
 (function f(){const p=prog(),x=p*S.length,k=Math.floor(x);if(k!==cur)show(k);
  B.forEach((b,j)=>b.firstChild.style.setProperty('--p',j<k?1:j===k?x-k:0));
  if(cue)cue.style.opacity=k>=S.length-1?0:.8;requestAnimationFrame(f)})();
-}}
+}});
 
 /* reveal */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});

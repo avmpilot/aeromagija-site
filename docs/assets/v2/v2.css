@@ -57,7 +57,7 @@ header.top .lang a{opacity:.6}header.top .lang span{opacity:1}
 .lead p{max-width:58ch;color:var(--mute);margin:28px 0 0;font-size:18px}
 
 /* film: scroll-driven, sticky; every scene keeps moving */
-.cine{position:relative;background:var(--dark);color:#fff;height:calc(var(--n,10) * 55vh + 100vh)}
+.cine{position:relative;background:var(--dark);color:#fff;height:calc(var(--n,5) * 45vh + 100vh)}
 .cine .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
 .cine .wrap{max-width:1480px;width:100%}
 .cine__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 40px;margin-bottom:clamp(12px,2.4vh,28px)}
@@ -99,3 +99,5 @@ dialog#cdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 #cdlg .opt:hover{border-color:#777}
 #cdlg .x{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;background:none;color:#aaa;font-size:28px;cursor:pointer}
 #cdlg.ph .m-only,#cdlg:not(.ph) .p-only{display:none}
+
+#workshop-film .cine__head{margin-bottom:14px}

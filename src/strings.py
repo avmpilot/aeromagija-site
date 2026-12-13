@@ -468,3 +468,14 @@ LT.update(
     m_title="Parašykite mums", m_gmail="Rašyti per Gmail", m_app="Atidaryti pašto programą", m_copy="Kopijuoti adresą",
     p_title="Paskambinkite", p_copy="Kopijuoti numerį", m_copied="Nukopijuota", m_close="Uždaryti",
 )
+
+# V2.2 (13.12.2026): film split in two shorter films (field / workshop)
+def _split(t, k_a, h_a, k_b):
+    f = {x[2]: x for x in t["film"]}
+    order_a = [3, 4, 5, 6, 7]   # field, set-up, launch, flight, on board
+    order_b = [1, 2, 8, 9, 10]  # workshop, craft, landing, code, dusk
+    t["film_a"] = [t["film"][i - 1] for i in order_a]
+    t["film_b"] = [t["film"][i - 1] for i in order_b]
+    t["film_a_k"], t["film_a_h"], t["film_b_k"] = k_a, h_a, k_b
+_split(EN, "Our days in the field", "From the catapult to the sky.", "Our days in the workshop")
+_split(LT, "Mūsų dienos lauke", "Nuo katapultos iki dangaus.", "Mūsų dienos dirbtuvėse")
