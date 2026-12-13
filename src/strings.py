@@ -501,3 +501,7 @@ LT["film_b"][3:4] = [
     ("img", "assets/img/field-crew-1600.webp", "Prieš skrydį", "Patikrinimai prieš kiekvieną skrydį.", "Komanda ruošia orlaivį prie katapultos."),
     ("img", "assets/img/field-wide-1600.webp", "Bandymų laukas", "Atviras dangus, atviras laukas.", "Visas parkas išvežtas bandymų dienai."),
 ]
+
+# V2.6 (13.12): field film — launch clip removed (it repeats the AD-27 launch video above); remaining scenes get more scroll
+for _d in (EN, LT):
+    _d["film_a"] = [x for x in _d["film_a"] if x[1] != "assets/video/launch.mp4"]

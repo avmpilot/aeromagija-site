@@ -246,3 +246,4 @@ dialog#cdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .ner2 .hcap b{display:block;font-weight:300;font-size:clamp(26px,min(3vw,4.4vh),44px);margin:8px 0 4px}
 .ner2 .hcap p{margin:0;color:#b9babd;font-size:16px}
 @media(max-width:820px){.ner2 .hou{position:relative;inset:auto;opacity:1;aspect-ratio:1280/576}.ner2 .hcap{position:static;max-width:none;border-radius:0}}
+#ad27-field.cine{height:calc(var(--n,4) * 100vh + 100vh)}
