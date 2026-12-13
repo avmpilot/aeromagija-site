@@ -1,4 +1,8 @@
 {
+/* always open at the very top (no restored scroll, no jump to an old #anchor) */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true});
 const hd=document.querySelector('header.top');let last=scrollY;
 addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('solid',y>40);
  if(Math.abs(y-last)>6){hd.classList.toggle('hide',y>last&&y>120);last=y}},{passive:true});
