@@ -50,9 +50,9 @@
 <a class="skip" href="#main">{{ t.skip }}</a>
 
 <header class="top"><div class="wrap">
-  <a class="mark" href="{{ t.root or './' }}">Aeromagija</a>
+  <a class="mark" href="{{ t.root or './' }}" translate="no">Aeromagija</a>
   <nav aria-label="{{ t.nav_label }}">
-    <a href="#binom">Binom1</a><a href="#neringa">NERINGA</a><a href="#ad27">AD-27</a>
+    <a href="#binom-orbit" translate="no">Binom1</a><a href="#neringa" translate="no">NERINGA</a><a href="#ad27" translate="no">AD-27</a>
     <a class="opt" href="#team">{{ t.nav_team }}</a><a class="opt" href="#contact">{{ t.nav_contact }}</a>
     <span class="lang" role="group" aria-label="{{ t.lang_label }}"><span aria-current="true">{{ t.self_label }}</span><a href="{{ t.other_href }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.other_label }}</a></span>
   </nav>
@@ -64,7 +64,7 @@
   <div class="stage">
     <video muted playsinline preload="none" poster="{{ t.root }}assets/v2/binom-orbit-poster.webp"></video>
     <div class="shade"></div>
-    <div class="title wrap"><h1>{{ t.bo_h }}</h1><p>{{ t.bo_p }}</p></div>
+    <div class="title wrap"><h1 translate="no">{{ t.bo_h }}</h1><p>{{ t.bo_p }}</p></div>
     <div class="cgi">{{ t.cgi_v }}</div>
     <div class="load"></div>
     <div class="cap wrap"></div>
@@ -126,7 +126,7 @@
   <div class="stage">
     <video muted playsinline preload="none" poster="{{ t.root }}assets/v2/ad27-launch-poster.webp"></video>
     <div class="shade"></div>
-    <div class="title wrap"><h2>{{ t.ad_t }}</h2><p>{{ t.ad_tp }}</p></div>
+    <div class="title wrap"><h2 translate="no">{{ t.ad_t }}</h2><p>{{ t.ad_tp }}</p></div>
     <div class="load"></div>
     <div class="cap wrap"></div>
     <div class="bar"><i></i></div>
