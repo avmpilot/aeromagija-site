@@ -119,19 +119,18 @@
   </div>
 </section>
 
-<section class="cine" id="ad27-field" aria-labelledby="h-film"><div class="wrap">
+<section class="cine" id="ad27-field" aria-labelledby="h-film" style="--n:{{ t.film|length }}"><div class="stick"><div class="wrap">
   <div class="cine__head"><span class="k">{{ t.film_k }}</span><h2 id="h-film">{{ t.film_h }}</h2></div>
-  <div class="screen" data-play="{{ t.film_play }}" data-pause="{{ t.film_pause }}">
-    {% for kind, src, k, h, p in t.film %}<div class="sc{{ ' on' if loop.first }}">
-      {% if kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ h }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline preload="none" aria-label="{{ h }}"></video>{% endif %}
+  <div class="screen">
+    {% for kind, src, k, h, p in t.film %}<div class="sc{{ ' on' if loop.first }}"{% if 'flag' in src %} style="--o:50% 0%;--op:50% 0%"{% endif %}>
+      {% if kind == 'img' %}<img src="{{ t.root }}{{ src }}" alt="{{ h }}" loading="lazy" decoding="async">{% else %}<video data-src="{{ t.root }}{{ src }}" muted playsinline loop preload="none" aria-label="{{ h }}"></video>{% endif %}
       <div class="cap2"><span class="k">{{ '%02d' % loop.index }} / {{ '%02d' % loop.length }} · {{ k }}</span><h3>{{ h }}</h3><p>{{ p }}</p></div>
     </div>
     {% endfor %}
-    <div class="lb lb--t"></div><div class="lb lb--b"></div>
-    <button class="pp" type="button" aria-label="{{ t.film_pause }}"><i></i></button>
     <ol class="segs">{% for f in t.film %}<li><button type="button" aria-label="{{ loop.index }} · {{ f[2] }}"><i></i></button></li>{% endfor %}</ol>
+    <div class="cue2" aria-hidden="true">{{ t.scroll }} ↓</div>
   </div>
-</div></section>
+</div></div></section>
 
 <section class="exp" id="experience"><div class="wrap">
   <h2>{{ t.e_h }}</h2>

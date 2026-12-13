@@ -66,24 +66,22 @@ requestAnimationFrame(f)})();}
  if(innerWidth>820)img.style.transform=`scale(${1+p*0.9})`;else img.style.transform='';
  L.forEach((l,i)=>l.classList.toggle('on',innerWidth<=820||p>0.12+i*0.24));requestAnimationFrame(f)})();}
 
-/* film */
-{const scr=document.querySelector('.screen');if(scr){
-const S=[...scr.querySelectorAll('.sc')],B=[...scr.querySelectorAll('.segs button')],pp=scr.querySelector('.pp');
-let i=0,t0=0,el=0,playing=true,vis=false,dur=7;
-function vidOf(k){return S[k].querySelector('video')}
+/* film: scroll-driven — the page holds the film until every scene has passed */
+{const sec=document.querySelector('.cine'),scr=sec&&sec.querySelector('.screen');if(scr){
+const S=[...scr.querySelectorAll('.sc')],B=[...scr.querySelectorAll('.segs button')],cue=scr.querySelector('.cue2');let cur=-1,vis=false;
+const vidOf=k=>S[k]&&S[k].querySelector('video');
 function prep(k){const v=vidOf(k);if(v&&!v.src){v.src=v.dataset.src;v.preload='auto'}}
 function show(k){S.forEach((s,j)=>{s.classList.toggle('on',j===k);const v=vidOf(j);if(v&&j!==k)v.pause()});
- B.forEach((b,j)=>b.firstChild.style.setProperty('--p',j<k?1:0));
- const v=vidOf(k);dur=7;if(v){prep(k);v.currentTime=0;const go=()=>{dur=Math.min(9,Math.max(5,(v.duration||7)));if(vis&&playing)v.play().catch(()=>{})};v.readyState>0?go():v.addEventListener('loadedmetadata',go,{once:true})}
+ const v=vidOf(k);if(v){prep(k);v.currentTime=0;if(vis)v.play().catch(()=>{})}
  const img=S[k].querySelector('img');if(img){img.style.animation='none';img.offsetWidth;img.style.animation=''}
- prep((k+1)%S.length);i=k;el=0;t0=performance.now()}
-function setPlay(p){playing=p;pp.classList.toggle('paused',!p);pp.setAttribute('aria-label',p?scr.dataset.pause:scr.dataset.play);
- const v=vidOf(i);if(v){p&&vis?v.play().catch(()=>{}):v.pause()}S[i].querySelectorAll('img').forEach(m=>m.style.animationPlayState=p?'running':'paused');t0=performance.now()-el*1000}
-pp.addEventListener('click',()=>setPlay(!playing));
-B.forEach((b,j)=>b.addEventListener('click',()=>{show(j);if(!playing)setPlay(true)}));
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;const v=vidOf(i);if(v){vis&&playing?v.play().catch(()=>{}):v.pause()}if(vis)t0=performance.now()-el*1000},{threshold:.35}).observe(scr);
-(function f(now){if(vis&&playing){el=(now-t0)/1000;B[i].firstChild.style.setProperty('--p',Math.min(1,el/dur));if(el>=dur)show((i+1)%S.length)}requestAnimationFrame(f)})(performance.now());
-show(0);}}
+ prep(k+1);cur=k}
+function prog(){const r=sec.getBoundingClientRect(),h=r.height-innerHeight;return Math.min(.9999,Math.max(0,-r.top/h))}
+B.forEach((b,j)=>b.addEventListener('click',()=>{const h=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop+h*(j+.5)/S.length,behavior:'smooth'})}));
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;const v=vidOf(cur);if(v){vis?v.play().catch(()=>{}):v.pause()}},{threshold:.2}).observe(sec);
+(function f(){const p=prog(),x=p*S.length,k=Math.floor(x);if(k!==cur)show(k);
+ B.forEach((b,j)=>b.firstChild.style.setProperty('--p',j<k?1:j===k?x-k:0));
+ if(cue)cue.style.opacity=k>=S.length-1?0:.8;requestAnimationFrame(f)})();
+}}
 
 /* reveal */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
