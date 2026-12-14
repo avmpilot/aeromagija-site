@@ -2,16 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aeromagija.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/"/>
   </url>
   <url>
     <loc>https://aeromagija.com/lt/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/history/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/history/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/history/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/lt/history/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/history/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/history/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/team/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/team/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/team/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/team/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/lt/team/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/team/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/team/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/team/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/ad-27-field/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/ad-27-field/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/ad-27-field/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/ad-27-field/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/lt/ad-27-field/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/ad-27-field/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/ad-27-field/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/ad-27-field/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/faq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/faq/"/>
+  </url>
+  <url>
+    <loc>https://aeromagija.com/lt/faq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeromagija.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeromagija.com/faq/"/>
   </url>
 </urlset>

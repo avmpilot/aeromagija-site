@@ -17,48 +17,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ t.title }}</title>
+<title>{{ page_title }}</title>
 <meta name="description" content="{{ t.description }}">
 <meta name="theme-color" content="#0c0d0e">
-<link rel="canonical" href="https://aeromagija.com/{{ '' if t.lang == 'en' else 'lt/' }}">
-<link rel="alternate" hreflang="en" href="https://aeromagija.com/">
-<link rel="alternate" hreflang="lt" href="https://aeromagija.com/lt/">
-<link rel="alternate" hreflang="x-default" href="https://aeromagija.com/">
+<link rel="canonical" href="{{ url_self }}">
+<link rel="alternate" hreflang="en" href="{{ url_en }}">
+<link rel="alternate" hreflang="lt" href="{{ url_lt }}">
+<link rel="alternate" hreflang="x-default" href="{{ url_en }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ t.title }}">
+<meta property="og:title" content="{{ page_title }}">
 <meta property="og:description" content="{{ t.description }}">
 <meta property="og:image" content="https://aeromagija.com/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://aeromagija.com/{{ '' if t.lang == 'en' else 'lt/' }}">
+<meta property="og:url" content="{{ url_self }}">
 <meta property="og:site_name" content="Aeromagija">
 <meta property="og:locale" content="{{ 'en_GB' if t.lang == 'en' else 'lt_LT' }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ t.root }}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{{ t.root }}assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ t.root }}assets/v2/binom-orbit-poster.webp" as="image">
+{% if page == 'home' %}<link rel="preload" href="{{ t.root }}assets/v2/binom-orbit-poster.webp" as="image">{% endif %}
 <link rel="stylesheet" href="{{ t.root }}assets/v2/v2.css?v={{ v }}">
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://aeromagija.com/#org","name":"Aeromagija","brand":{"@type":"Brand","name":"Aeromagija"},"url":"https://aeromagija.com/","logo":"https://aeromagija.com/favicon.svg","email":mail,"address":{"@type":"PostalAddress","addressLocality":"Vilnius","addressCountry":"LT"},"founder":{"@type":"Person","name":"Alexander Murakhovsky"},"description":t.description,"knowsAbout":["light aircraft","hybrid aircraft","STOL","personal air mobility","unmanned aerial vehicles","flight control software","autopilot","computer vision"],"sameAs":[fb]},
- {"@type":"Thing","name":"Binom1","disambiguatingDescription":"Hybrid light aircraft by Aeromagija","description":t.faq[0][1],"image":"https://aeromagija.com/assets/v2/binom-orbit-poster.webp"},
- {"@type":"Thing","name":"AD-27","disambiguatingDescription":"Unmanned aerial vehicle by Aeromagija","description":t.faq[6][1],"image":"https://aeromagija.com/assets/v2/p-field.webp"},
- {"@type":"SoftwareApplication","name":"NERINGA","applicationCategory":"Flight control software","creator":{"@id":"https://aeromagija.com/#org"},"description":t.faq[5][1]},
- {"@type":"FAQPage","mainEntity":[]}
-]} | faq_ld(t.faq) | tojson }}</script>
+<script type="application/ld+json">{{ ld | tojson }}</script>
 </head>
-<body data-loading="{{ t.loading }}">
+{% set h = '' if page == 'home' else t.home_href %}
+<body data-loading="{{ t.loading }}" data-page="{{ page }}">
 <a class="skip" href="#main">{{ t.skip }}</a>
 
 <header class="top"><div class="wrap">
-  <a class="mark" href="{{ t.root or './' }}" translate="no">Aeromagija</a>
+  <a class="mark" href="{{ t.home_href }}" translate="no">Aeromagija</a>
   <nav aria-label="{{ t.nav_label }}">
-    <a href="#binom-orbit" translate="no">Binom1</a><a href="#neringa" translate="no">NERINGA</a><a href="#ad27" translate="no">AD-27</a>
-    <a class="opt" href="#team">{{ t.nav_team }}</a><a class="opt" href="#contact">{{ t.nav_contact }}</a>
-    <span class="lang" translate="no" role="group" aria-label="{{ t.lang_label }}"><span aria-current="true">{{ t.self_label }}</span><a href="{{ t.other_href }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.other_label }}</a></span>
+    <a href="{{ h }}#binom-orbit" translate="no">Binom1</a><a href="{{ h }}#neringa" translate="no">NERINGA</a><a href="{{ h }}#ad27" translate="no">AD-27</a>
+    <a class="opt" href="{{ t.root }}{{ t.sub_prefix }}team/">{{ t.nav_team }}</a><a class="opt" href="{{ h }}#contact">{{ t.nav_contact }}</a>
+    <span class="lang" translate="no" role="group" aria-label="{{ t.lang_label }}"><span aria-current="true">{{ t.self_label }}</span><a href="{{ other_href }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}">{{ t.other_label }}</a></span>
   </nav>
 </div></header>
 
 <main id="main">
+{% if page == 'home' %}
 
 <section class="scrolly" id="binom-orbit" data-src="{{ t.root }}assets/v2/binom-orbit.mp4" data-poster="{{ t.root }}assets/v2/binom-orbit-poster.webp" style="height:500vh">
   <div class="stage">
@@ -135,40 +131,15 @@
   </div>
 </section>
 
-{{ film("ad27-field", t.film_a, t.film_a_k, t.film_a_h) }}
 
-<section class="exp" id="experience"><div class="wrap">
-  <h2>{{ t.e_h }}</h2>
-  <p class="lede">{{ t.e_p }}</p>
-  <ol class="tl">
-    {% for img, w, y, n, p, alt in [('exp-xiat-800', 800, t.e1y, t.e1n, t.e1p, t.e1_alt), ('cityfly-proto-800', 800, t.e2y, t.e2n, t.e2p, t.e2_alt), ('exp-ad27-800', 800, t.e3y, t.e3n, t.e3p, t.e3_alt), ('exp-binom-800', 800, t.e4y, t.e4n, t.e4p, t.e4_alt)] %}
-    <li class="rv"><img src="{{ t.root }}assets/img/{{ img }}.webp" alt="{{ alt }}" loading="lazy" decoding="async"><p class="y">{{ y }}</p><h3>{{ n }}</h3><p>{{ p }}</p></li>
-    {% endfor %}
-  </ol>
-  <p class="now"><span class="y">{{ t.e5y }}</span><b>{{ t.e5n }}</b> — {{ t.e5p }}</p>
-  <div class="arch">
-    <h3>{{ t.log_h }}</h3>
-    <ol>{% for y, n in log %}<li><span class="y">{{ y }}</span>{{ n }}</li>{% endfor %}</ol>
-  </div>
-</div></section>
-
-<section class="team" id="team"><div class="wrap">
-  <h2>{{ t.t_h }}</h2>
-  <p class="lede">{{ t.t_p }}</p>
-  <ul>
-    <li><h3>{{ t.t1n }}</h3><p class="role">{{ t.t1r }}</p><p>{{ t.t1p }}</p></li>
-    <li><h3>{{ t.t2n }}</h3><p class="role">{{ t.t2r }}</p><p>{{ t.t2p }}</p></li>
-    <li><h3>{{ t.t3n }}</h3><p class="role">{{ t.t3r }}</p><p>{{ t.t3p }}</p></li>
-    <li><h3>{{ t.t4n }}</h3><p class="role">{{ t.t4r }}</p>{% if t.t4p %}<p>{{ t.t4p }}</p>{% endif %}</li>
-  </ul>
-</div></section>
-{{ film("workshop-film", t.film_b, t.film_b_k, "") }}
-
-<section class="faq" id="faq"><div class="wrap">
-  <h2>{{ t.faq_h }}</h2>
-  <div class="list">
-  {% for q, a in t.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>
-  {% endfor %}</div>
+<section class="more" id="more"><div class="wrap">
+  <span class="k">{{ t.more_k }}</span>
+  <ul class="tiles">
+  {% for slug, img, h, p in t.tiles %}<li><a href="{{ t.root }}{{ t.sub_prefix }}{{ slug }}/">
+    <span class="ph"><img src="{{ t.root }}assets/img/{{ img }}.webp" alt="" loading="lazy" decoding="async"></span>
+    <span class="tx"><b>{{ h }}</b><span>{{ p }}</span><i aria-hidden="true">→</i></span>
+  </a></li>
+  {% endfor %}</ul>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
@@ -193,6 +164,51 @@
   </div>
 </div></section>
 
+{% elif page == 'history' %}
+<section class="exp" id="experience"><div class="wrap">
+  <h2>{{ t.e_h }}</h2>
+  <p class="lede">{{ t.e_p }}</p>
+  <ol class="tl">
+    {% for img, w, y, n, p, alt in [('exp-xiat-800', 800, t.e1y, t.e1n, t.e1p, t.e1_alt), ('cityfly-proto-800', 800, t.e2y, t.e2n, t.e2p, t.e2_alt), ('exp-ad27-800', 800, t.e3y, t.e3n, t.e3p, t.e3_alt), ('exp-binom-800', 800, t.e4y, t.e4n, t.e4p, t.e4_alt)] %}
+    <li class="rv"><img src="{{ t.root }}assets/img/{{ img }}.webp" alt="{{ alt }}" loading="lazy" decoding="async"><p class="y">{{ y }}</p><h3>{{ n }}</h3><p>{{ p }}</p></li>
+    {% endfor %}
+  </ol>
+  <p class="now"><span class="y">{{ t.e5y }}</span><b>{{ t.e5n }}</b> — {{ t.e5p }}</p>
+  <div class="arch">
+    <h3>{{ t.log_h }}</h3>
+    <ol>{% for y, n in log %}<li><span class="y">{{ y }}</span>{{ n }}</li>{% endfor %}</ol>
+  </div>
+</div></section>
+
+{% elif page == 'team' %}
+<section class="team" id="team"><div class="wrap">
+  <h2>{{ t.t_h }}</h2>
+  <p class="lede">{{ t.t_p }}</p>
+  <ul>
+    <li><h3>{{ t.t1n }}</h3><p class="role">{{ t.t1r }}</p><p>{{ t.t1p }}</p></li>
+    <li><h3>{{ t.t2n }}</h3><p class="role">{{ t.t2r }}</p><p>{{ t.t2p }}</p></li>
+    <li><h3>{{ t.t3n }}</h3><p class="role">{{ t.t3r }}</p><p>{{ t.t3p }}</p></li>
+    <li><h3>{{ t.t4n }}</h3><p class="role">{{ t.t4r }}</p>{% if t.t4p %}<p>{{ t.t4p }}</p>{% endif %}</li>
+  </ul>
+</div></section>
+{{ film("workshop-film", t.film_b, t.film_b_k, "") }}
+
+{% elif page == 'field' %}
+{{ film("ad27-field", t.film_a, t.film_a_k, t.film_a_h) }}
+{% elif page == 'faq' %}
+<section class="faq" id="faq"><div class="wrap">
+  <h2>{{ t.faq_h }}</h2>
+  <div class="list">
+  {% for q, a in t.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+  {% endfor %}</div>
+</div></section>
+
+{% endif %}
+{% if page != 'home' %}<section class="back"><div class="wrap">
+  <a class="btn" href="{{ t.home_href }}">{{ t.back }}</a>
+  <div class="row"><span>{{ t.f_copy }}</span><span><a data-mail="{{ t.mail_subject }}" href="mailto:{{ mail }}">{{ mail }}</a> · <a href="{{ fb }}" target="_blank" rel="noopener">Facebook</a></span></div>
+</div></section>
+{% endif %}
 </main>
 
 <dialog id="cdlg" aria-labelledby="cdlg-h" data-mail="{{ mail }}" data-copied="{{ t.m_copied }}">

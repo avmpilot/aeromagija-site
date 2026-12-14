@@ -505,3 +505,23 @@ LT["film_b"][3:4] = [
 # V2.6 (13.12): field film — launch clip removed (it repeats the AD-27 launch video above); remaining scenes get more scroll
 for _d in (EN, LT):
     _d["film_a"] = [x for x in _d["film_a"] if x[1] != "assets/video/launch.mp4"]
+
+# 14.12.2026: short landing — history, team, field film and Q&A moved to their own pages
+EN.update(
+    more_k="More about us",
+    back="← Back to the main page",
+    tiles=[("history", "exp-xiat-800", "History", "From XiAT-650 to today. Each aircraft taught us something the next one uses."),
+           ("team", "workshop-nose-800", "Team and workshop", "One full-cycle team and our own 777 m² workshop near Vilnius."),
+           ("ad-27-field", "field-catapult-800", "AD-27 in the field", "From the catapult to the sky."),
+           ("faq", "binom-smoke-800", "Questions and answers", "Short answers about our aircraft, NERINGA and the team.")],
+    page_titles=[("history", "History"), ("team", "Team and workshop"), ("field", "AD-27 in the field"), ("faq", "Questions and answers")],
+)
+LT.update(
+    more_k="Daugiau apie mus",
+    back="← Į pagrindinį puslapį",
+    tiles=[("history", "exp-xiat-800", "Istorija", "Nuo XiAT-650 iki šiandien. Kiekvienas orlaivis išmokė to, ką naudoja kitas."),
+           ("team", "workshop-nose-800", "Komanda ir dirbtuvės", "Viso ciklo komanda ir mūsų 777 m² dirbtuvės prie Vilniaus."),
+           ("ad-27-field", "field-catapult-800", "AD-27 lauke", "Nuo katapultos iki dangaus."),
+           ("faq", "binom-smoke-800", "Klausimai ir atsakymai", "Trumpi atsakymai apie mūsų orlaivius, NERINGA ir komandą.")],
+    page_titles=[("history", "Istorija"), ("team", "Komanda ir dirbtuvės"), ("field", "AD-27 lauke"), ("faq", "Klausimai ir atsakymai")],
+)

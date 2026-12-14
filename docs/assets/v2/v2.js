@@ -1,8 +1,9 @@
 {
 /* always open at the very top (no restored scroll, no jump to an old #anchor) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+const HT=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true});
+if(HT){addEventListener('load',()=>HT.scrollIntoView(),{once:true})}else{scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true})}
 const hd=document.querySelector('header.top');let last=scrollY;
 addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('solid',y>40);
  if(Math.abs(y-last)>6){hd.classList.toggle('hide',y>last&&y>120);last=y}},{passive:true});
@@ -57,7 +58,7 @@ function frame(){
 requestAnimationFrame(frame);
 
 /* Binom1 CAD turn */
-{const sec=document.getElementById('binom-turn'),v=sec.querySelector('video');let ready=false,cur=0;
+if(document.getElementById('binom-turn')){const sec=document.getElementById('binom-turn'),v=sec.querySelector('video');let ready=false,cur=0;
 const go=()=>{fetch(v.dataset.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.addEventListener('loadedmetadata',()=>{ready=true},{once:true})}).catch(()=>{v.src=v.dataset.src;v.addEventListener('loadedmetadata',()=>{ready=true},{once:true})})};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect()}},{rootMargin:'150% 0px'}).observe(sec);
 (function f(){if(ready&&v.duration){const r=sec.getBoundingClientRect(),vh=innerHeight;
@@ -66,7 +67,7 @@ cur+=(p*(v.duration-0.05)-cur)*(reduce?1:0.18);if(Math.abs(v.currentTime-cur)>0.
 requestAnimationFrame(f)})();}
 
 /* NERINGA zoom + levels */
-{const s=document.querySelector('.ner2'),img=s.querySelector('img'),H=s.querySelector('.hou'),TX=s.querySelector('.tx'),hv=H&&H.querySelector('video'),L=[...s.querySelectorAll('.lv')];
+if(document.querySelector('.ner2')){const s=document.querySelector('.ner2'),img=s.querySelector('img'),H=s.querySelector('.hou'),TX=s.querySelector('.tx'),hv=H&&H.querySelector('video'),L=[...s.querySelectorAll('.lv')];
 (function f(){const r=s.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
  if(innerWidth>820)img.style.transform=`scale(${1+Math.min(1,p/0.6)*0.9})`;else img.style.transform='';
  L.forEach((l,i)=>l.classList.toggle('on',innerWidth<=820||p>0.08+i*0.16));
