@@ -17,6 +17,7 @@ const state=[...document.querySelectorAll('.scrolly')].map(sec=>{
   const list=CAPS[sec.id]||[];
   cap.innerHTML=list.map(c=>`<div class="item"><div class="num" translate="no">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
   v.poster=sec.dataset.poster;
+  {const g=document.createElement('img');g.className='bgp';g.alt='';g.setAttribute('aria-hidden','true');g.decoding='async';g.src=sec.dataset.poster;sec.querySelector('.stage').prepend(g);}
   return {sec,v,items:[...cap.children],list,bar,load,dur:0,cur:0,ready:false,started:false,title:sec.querySelector('.title')};
 });
 async function grab(s){

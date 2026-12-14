@@ -247,3 +247,41 @@ dialog#cdlg::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .ner2 .hcap p{margin:0;color:#b9babd;font-size:16px}
 @media(max-width:820px){.ner2 .hou{position:relative;inset:auto;opacity:1;aspect-ratio:1280/576}.ner2 .hcap{position:static;max-width:none;border-radius:0}}
 #ad27-field.cine{height:calc(var(--n,4) * 100vh + 100vh)}
+
+/* ===== phones, portrait (14.12.2026): never crop the aircraft out of frame ===== */
+.scrolly .bgp{display:none}
+@media (max-width:820px) and (orientation:portrait){
+  /* full-screen scrubbed films: whole 16:9 frame visible, blurred copy fills the screen */
+  .scrolly .stage{height:100svh;height:100dvh;display:flex;flex-direction:column;padding:76px 0 calc(5vh + 22px)}
+  .scrolly .bgp{display:block;position:absolute;inset:-10%;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(38px) saturate(1.1) brightness(.55);transform:scale(1.05)}
+  .scrolly .shade{background:linear-gradient(180deg,rgba(8,9,10,.35),rgba(8,9,10,.15) 45%,rgba(8,9,10,.55))}
+  .scrolly video{position:relative;inset:auto;order:2;flex:none;width:calc(100% - 24px);height:auto;aspect-ratio:16/9;margin:auto 12px;object-fit:contain;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000}
+  .scrolly .title{position:relative;top:auto;order:1;flex:none;width:100%}
+  .scrolly .title h1,.scrolly .title h2{font-size:clamp(52px,15vw,84px)}
+  .scrolly .title p{font-size:18px;margin-top:8px}
+  .scrolly .cgi{position:relative;top:auto;right:auto;order:3;align-self:flex-end;margin:8px 16px 0;font-size:12px;opacity:.85}
+  .scrolly .cap{position:relative;bottom:auto;order:4;flex:none;width:100%;height:clamp(150px,24vh,210px)}
+  .cap .item{left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);max-width:none}
+  .cap .num{font-size:clamp(46px,13vw,64px)}
+  .cap h3{font-size:20px;margin-top:8px}
+  .cap p{font-size:15px;margin-top:4px}
+  .scrolly .cue{display:none}
+  .bar{bottom:calc(3vh + 8px)}
+  .load{bottom:calc(3vh + 20px)}
+
+  /* scene films: media card 16:9 on top, caption below — nothing cropped at the sides */
+  .cine .stick{height:100svh;height:100dvh}
+  .screen{aspect-ratio:auto;width:100%;height:calc((100vw - 32px) * 9 / 16 + 190px);max-height:calc(100svh - 150px)}
+  .sc img,.sc video{bottom:auto;height:auto;aspect-ratio:16/9;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .sc img[src*="p-ner2"]{object-position:50% 54%}
+  .sc video[data-src*="houston"]{object-fit:contain;background:#0b0c0e}
+  .sc::after{display:none}
+  .sc.on img{animation-name:kbm}
+  .cap2{left:16px;right:16px;bottom:40px;max-width:none}
+  .cap2 h3{font-size:clamp(24px,7vw,32px)}
+  .cap2 p{font-size:15px}
+  .cap2 .k{font-size:11px}
+  .cue2{top:12px;right:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .segs{bottom:8px}
+}
+@keyframes kbm{from{transform:scale(1)}to{transform:scale(1.06)}}
